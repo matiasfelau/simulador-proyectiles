@@ -1,0 +1,12 @@
+# Python caches and environments
+**/__pycache__/
+*.py[cod]
+backend/.venv/
+
+# Frontend build artifacts
+frontend/dist/
+frontend/build.log
+frontend/*.tsbuildinfo
+
+# Dependencies
+frontend/node_modules/
