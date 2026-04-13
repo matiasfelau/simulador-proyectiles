@@ -57,6 +57,7 @@ export interface SimulationResult {
   lagrange: LagrangeResult;
   bisection: BisectionResult;
   impactDistance: number;
+  flightDistance: number;
   impactVerticalVelocity: number;
   impactSlope: number;
   boundedCurve: Array<{ x: number; y: number }>;

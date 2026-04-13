@@ -425,6 +425,17 @@ export default function App(): JSX.Element {
               </p>
             </div>
           </SectionCard>
+
+          <SectionCard
+            title="Calculando la distancia de vuelo.."
+            description="Usando Simpson 3/8, se calculo la distancia de vuelo"
+          >
+            <div className="result-block">
+              <p>
+                Distancia de vuelo: <strong>{formatWithPrecision(simulationResult.flightDistance, decimalPrecision)} m</strong>
+              </p>
+            </div>
+          </SectionCard>
         </>
       ) : null}
     </main>

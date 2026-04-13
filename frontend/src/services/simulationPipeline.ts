@@ -7,6 +7,21 @@ import {
 import { interpolateLagrange, selectLagrangeNodes } from "./numerical/lagrange";
 import { solveByBisection } from "./numerical/bisection";
 import { centralDifference } from "./numerical/finiteDifference";
+import { integrateSimpsonThreeEighths } from "./numerical/simpson38";
+
+/**
+ * Ajusta la cantidad de subintervalos para cumplir el requisito del metodo Simpson 3/8.
+ */
+function getSimpsonSubintervals(targetPanels: number): number {
+  const normalized = Math.max(3, Math.round(targetPanels));
+  const remainder = normalized % 3;
+
+  if (remainder === 0) {
+    return normalized;
+  }
+
+  return normalized + (3 - remainder);
+}
 
 function sampleInterpolatedCurve(
   evaluate: (x: number) => number,
@@ -74,6 +89,27 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     h: correctedH,
   });
 
+  // Distancia de vuelo: longitud de arco S = integral(sqrt(1 + (y'(x))^2)) en [0, x_impacto].
+  const derivativeStep = Math.max(Math.min(impactDistance / 500, input.global.step * 0.25), 1e-5);
+  const arcLengthIntegrand = (x: number): number => {
+    const clampedX = Math.min(Math.max(x, derivativeStep), impactDistance - derivativeStep);
+    const slope = centralDifference({
+      f: lagrange.evaluate,
+      x: clampedX,
+      h: derivativeStep,
+    });
+
+    return Math.sqrt(1 + slope * slope);
+  };
+
+  const simpsonSubintervals = getSimpsonSubintervals(Math.max(12, Math.round(impactDistance / Math.max(input.global.step, 1e-6))));
+  const flightDistance = integrateSimpsonThreeEighths({
+    f: arcLengthIntegrand,
+    a: 0,
+    b: impactDistance,
+    subintervals: simpsonSubintervals,
+  });
+
   const impactVerticalVelocity = impactSlope * projectileVx;
 
   return {
@@ -81,6 +117,7 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     lagrange,
     bisection,
     impactDistance,
+    flightDistance,
     impactVerticalVelocity,
     impactSlope,
     boundedCurve,
