@@ -61,5 +61,4 @@ export interface SimulationResult {
   impactVerticalVelocity: number;
   impactSlope: number;
   boundedCurve: Array<{ x: number; y: number }>;
-  modelAnimationPath: Array<{ x: number; y: number }>;
 }

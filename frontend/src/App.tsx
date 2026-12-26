@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { BlockMath } from "react-katex";
 import { DataTable } from "./components/DataTable";
+import { MathBlock } from "./components/MathBlock";
 import { PlotCard } from "./components/PlotCard";
 import { SectionCard } from "./components/SectionCard";
 import { runSimulation } from "./services/simulationPipeline";
@@ -62,7 +62,7 @@ export default function App(): JSX.Element {
     }
 
     setAnimationIndex(0);
-    const path = simulationResult.modelAnimationPath;
+    const path = simulationResult.boundedCurve;
 
     const timer = window.setInterval(() => {
       setAnimationIndex((previous) => {
@@ -119,20 +119,20 @@ export default function App(): JSX.Element {
   return (
     <main className="app-shell">
       <header className="hero">
-        <p className="hero-kicker">Proyecto academico de metodos numericos</p>
+        <p className="hero-kicker">Proyecto académico de métodos numéricos</p>
         <h1>Simulador de movimiento de proyectil en 2D</h1>
         <p>
-          Flujo guiado: Runge-Kutta 4, interpolacion de Lagrange, biseccion para el impacto y
+          Flujo guiado: Runge-Kutta 4, interpolación de Lagrange, bisección para el impacto y
           diferencia finita central para velocidad vertical de impacto.
         </p>
       </header>
 
-      <SectionCard title="Parametros globales y condiciones iniciales">
+      <SectionCard title="Parámetros globales y condiciones iniciales">
         <div className="form-grid">
           <div className="field-group">
-            <h3>Parametros globales</h3>
+            <h3>Parámetros globales</h3>
             <label>
-              Cantidad maxima de iteraciones [iter]
+              Cantidad máxima de iteraciones [iter]
               <input
                 type="number"
                 min={1}
@@ -142,7 +142,7 @@ export default function App(): JSX.Element {
               />
             </label>
             <label>
-              Precision decimal [digitos]
+              Precisión decimal [dígitos]
               <input
                 type="number"
                 min={0}
@@ -175,7 +175,7 @@ export default function App(): JSX.Element {
           </div>
 
           <div className="field-group">
-            <h3>Parametros iniciales</h3>
+            <h3>Parámetros iniciales</h3>
             <label>
               Velocidad inicial [m/s]
               <input
@@ -187,7 +187,7 @@ export default function App(): JSX.Element {
               />
             </label>
             <label>
-              Angulo de lanzamiento [grados]
+              Ángulo de lanzamiento [grados]
               <input
                 type="number"
                 min={0.000001}
@@ -212,11 +212,9 @@ export default function App(): JSX.Element {
 
         {errorMessage ? <p className="error-banner">{errorMessage}</p> : null}
 
-        {currentStep === 0 ? (
-          <button className="primary-btn" onClick={handleStartSimulation} type="button">
-            Comenzar simulacion
-          </button>
-        ) : null}
+        <button className="primary-btn" onClick={handleStartSimulation} type="button">
+          {currentStep === 0 ? "Comenzar simulación" : "Volver a simular"}
+        </button>
       </SectionCard>
 
       {simulationResult && currentStep >= 1 ? (
@@ -262,7 +260,7 @@ export default function App(): JSX.Element {
 
           {currentStep === 1 ? (
             <button className="primary-btn" type="button" onClick={() => setCurrentStep(2)}>
-              Continuar simulacion
+              Continuar simulación
             </button>
           ) : null}
         </SectionCard>
@@ -271,11 +269,9 @@ export default function App(): JSX.Element {
       {simulationResult && currentStep >= 2 ? (
         <SectionCard
           title="Interpolando puntos discretos..."
-          description="Usando el polinomio interpolante de Lagrange, se interpolaron algunos puntos discretos obtenidos en el paso anterior para reconstruir la funcion (aproximada) de la curva."
+          description="Usando el polinomio interpolante de Lagrange, se interpolaron algunos puntos discretos obtenidos en el paso anterior para reconstruir la función (aproximada) de la curva."
         >
-          <div className="math-block">
-            <BlockMath math={simulationResult.lagrange.latexExpression} />
-          </div>
+          <MathBlock latex={simulationResult.lagrange.latexExpression} />
 
           <PlotCard
             title="Curva interpolada"
@@ -286,7 +282,7 @@ export default function App(): JSX.Element {
                 type: "scatter",
                 mode: "lines",
                 line: { color: "#157145", width: 3 },
-                name: "Interpolacion",
+                name: "Interpolación",
               },
               {
                 x: simulationResult.lagrange.nodes.map((node) => node.x),
@@ -305,7 +301,7 @@ export default function App(): JSX.Element {
 
           {currentStep === 2 ? (
             <button className="primary-btn" type="button" onClick={() => setCurrentStep(3)}>
-              Continuar simulacion
+              Continuar simulación
             </button>
           ) : null}
         </SectionCard>
@@ -315,7 +311,7 @@ export default function App(): JSX.Element {
         <>
           <SectionCard
             title="Calculando la distancia de impacto..."
-            description="Usando biseccion, se calculo la distancia (aproximada) a la que el proyectil impacta con el suelo."
+            description="Usando bisección, se calculó la distancia (aproximada) a la que el proyectil impacta con el suelo."
           >
             <DataTable
               wrapperClassName="scrollable-table"
@@ -355,7 +351,7 @@ export default function App(): JSX.Element {
             />
 
             <PlotCard
-              title="Raiz obtenida por biseccion"
+              title="Raíz obtenida por bisección"
               data={[
                 {
                   x: [simulationResult.impactDistance],
@@ -363,7 +359,7 @@ export default function App(): JSX.Element {
                   type: "scatter",
                   mode: "markers",
                   marker: { color: "#e07a00", size: 12 },
-                  name: "Raiz",
+                  name: "Raíz",
                 },
               ]}
               layout={{
@@ -379,11 +375,11 @@ export default function App(): JSX.Element {
               type="button"
               onClick={() => setAnimationRunId((previous) => previous + 1)}
             >
-              Reiniciar animacion
+              Reiniciar animación
             </button>
 
             <PlotCard
-              title="Animacion del proyectil (origen a impacto)"
+              title="Animación del proyectil (origen a impacto)"
               data={[
                 {
                   x: simulationResult.boundedCurve.map((point) => point.x),
@@ -394,8 +390,8 @@ export default function App(): JSX.Element {
                   name: "Trayectoria",
                 },
                 {
-                  x: [simulationResult.modelAnimationPath[animationIndex]?.x ?? 0],
-                  y: [simulationResult.modelAnimationPath[animationIndex]?.y ?? 0],
+                  x: [simulationResult.boundedCurve[animationIndex]?.x ?? 0],
+                  y: [simulationResult.boundedCurve[animationIndex]?.y ?? 0],
                   type: "scatter",
                   mode: "markers",
                   marker: { color: "#d1495b", size: 12 },
@@ -417,7 +413,7 @@ export default function App(): JSX.Element {
 
           <SectionCard
             title="Calculando la velocidad de impacto..."
-            description="Usando diferencia finita central, se calculo la velocidad (aproximada) a la que el proyectil impacta con el suelo."
+            description="Usando diferencia finita central, se calculó la velocidad (aproximada) a la que el proyectil impacta con el suelo."
           >
             <div className="result-block">
               <p>
@@ -427,8 +423,8 @@ export default function App(): JSX.Element {
           </SectionCard>
 
           <SectionCard
-            title="Calculando la distancia de vuelo.."
-            description="Usando Simpson 3/8, se calculo la distancia de vuelo"
+            title="Calculando la distancia de vuelo..."
+            description="Usando Simpson 3/8, se calculó la distancia de vuelo (aproximada)."
           >
             <div className="result-block">
               <p>
