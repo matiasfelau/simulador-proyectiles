@@ -14,8 +14,15 @@ export function solveByBisection(input: BisectionInput): BisectionResult {
   let fa = input.f(a);
   let fb = input.f(b);
 
+  // El impacto puede caer justo en un paso de la malla: ese extremo ya es la raíz.
+  for (const [root, value] of [[a, fa], [b, fb]]) {
+    if (Math.abs(value) <= input.tolerance) {
+      return { root, iterations: [{ iteration: 0, a, b, c: root, fc: value, err: 0 }] };
+    }
+  }
+
   if (fa * fb >= 0) {
-    throw new Error("Biseccion requiere extremos con signos opuestos.");
+    throw new Error("Bisección requiere extremos con signos opuestos.");
   }
 
   const iterations: BisectionIteration[] = [];

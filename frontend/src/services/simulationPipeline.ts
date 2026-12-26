@@ -10,7 +10,7 @@ import { centralDifference } from "./numerical/finiteDifference";
 import { integrateSimpsonThreeEighths } from "./numerical/simpson38";
 
 /**
- * Ajusta la cantidad de subintervalos para cumplir el requisito del metodo Simpson 3/8.
+ * Ajusta la cantidad de subintervalos para cumplir el requisito del método Simpson 3/8.
  */
 function getSimpsonSubintervals(targetPanels: number): number {
   const normalized = Math.max(3, Math.round(targetPanels));
@@ -121,6 +121,5 @@ export function runSimulation(input: SimulationInput): SimulationResult {
     impactVerticalVelocity,
     impactSlope,
     boundedCurve,
-    modelAnimationPath: boundedCurve,
   };
 }

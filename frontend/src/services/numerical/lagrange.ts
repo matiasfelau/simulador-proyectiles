@@ -84,7 +84,7 @@ export function selectLagrangeNodes(
 ): LagrangeNode[] {
   if (previousImpactIndex < 2) {
     throw new Error(
-      "No hay un punto intermedio valido para Lagrange. Disminuye el paso para obtener mas nodos.",
+      "No hay un punto intermedio válido para Lagrange. Disminuye el paso para obtener más nodos.",
     );
   }
 
@@ -120,7 +120,7 @@ export function interpolateLagrange(nodes: LagrangeNode[]): LagrangeResult {
     }
 
     if (Math.abs(denominator) < EPSILON) {
-      throw new Error("No se pudo construir Lagrange: nodos repetidos o invalidos.");
+      throw new Error("No se pudo construir Lagrange: nodos repetidos o inválidos.");
     }
 
     polynomial = addScaled(polynomial, basis, nodes[i].y / denominator);

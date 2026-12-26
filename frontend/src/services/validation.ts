@@ -4,11 +4,11 @@ export function validateSimulationInput(input: SimulationInput): void {
   const { global, initial } = input;
 
   if (!Number.isInteger(global.maxIterations) || global.maxIterations <= 0) {
-    throw new Error("La cantidad maxima de iteraciones debe ser un entero positivo.");
+    throw new Error("La cantidad máxima de iteraciones debe ser un entero positivo.");
   }
 
   if (!Number.isInteger(global.decimalPrecision) || global.decimalPrecision < 0 || global.decimalPrecision > 12) {
-    throw new Error("La precision decimal debe ser un entero entre 0 y 12.");
+    throw new Error("La precisión decimal debe ser un entero entre 0 y 12.");
   }
 
   if (global.tolerance <= 0) {
@@ -24,7 +24,7 @@ export function validateSimulationInput(input: SimulationInput): void {
   }
 
   if (initial.launchAngleDeg <= 0 || initial.launchAngleDeg >= 90) {
-    throw new Error("El angulo de lanzamiento debe estar entre 0 y 90 grados (exclusivo).");
+    throw new Error("El ángulo de lanzamiento debe estar entre 0 y 90 grados (exclusivo).");
   }
 
   if (initial.gravity <= 0) {

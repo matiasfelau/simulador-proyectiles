@@ -18,7 +18,7 @@ function gcd(a: number, b: number): number {
 
 function normalizeFraction(value: Fraction): Fraction {
   if (value.denominator === 0) {
-    throw new Error("Denominador invalido en representacion fraccionaria.");
+    throw new Error("Denominador inválido en representación fraccionaria.");
   }
 
   const sign = value.denominator < 0 ? -1 : 1;

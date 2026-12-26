@@ -82,7 +82,7 @@ export function computeTrajectoryRK4(input: RK4Input): RK4Point[] {
   }
 
   throw new Error(
-    "No se alcanzo un punto con y negativa. Aumenta iteraciones maximas o ajusta el paso.",
+    "No se alcanzó un punto con y negativa. Aumenta iteraciones máximas o ajusta el paso.",
   );
 }
 
